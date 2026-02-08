@@ -1,0 +1,19 @@
+AcmeCloud Platform Knowledge Base
+
+Pricing and plans:
+AcmeCloud has three plans: Starter, Growth, and Enterprise. Starter is for small teams with basic analytics. Growth includes advanced analytics and API access. Enterprise includes SSO, audit logs, and dedicated support.
+
+Refund policy:
+Customers can request a refund within 14 calendar days of the initial subscription purchase. Refund requests must be submitted through the billing portal with the account email and invoice number.
+
+Support SLAs:
+Starter plan support is email-only with a target response time of 24 business hours. Growth plan support has priority email with a target response time of 8 business hours. Enterprise plan includes 24/7 critical incident support with a 1-hour first response target.
+
+Security controls:
+AcmeCloud supports SSO via SAML, role-based access control, audit logging for admin actions, encryption at rest (AES-256), and encryption in transit (TLS 1.2+).
+
+Data retention:
+Application logs are retained for 30 days on Starter, 90 days on Growth, and 365 days on Enterprise. Audit logs are retained for 1 year on Enterprise.
+
+Cancellation process:
+Subscriptions can be canceled anytime from account settings. Cancellation stops renewal for the next billing cycle; it does not retroactively refund past charges unless covered by the refund policy window.
