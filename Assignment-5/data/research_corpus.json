@@ -1,0 +1,27 @@
+[
+  {
+    "source": "RetailOps Report 2025",
+    "title": "Store Replenishment Automation",
+    "content": "AI-assisted replenishment reduced stockout incidents by 18 percent in pilot stores. The report notes improved forecast accuracy and faster shelf refill cycles."
+  },
+  {
+    "source": "CFO Brief Q4",
+    "title": "Cost Impact of Demand Forecasting",
+    "content": "Forecasting model rollout decreased emergency logistics spend by 11 percent. Initial implementation delays increased integration costs during month one."
+  },
+  {
+    "source": "CX Team Notes",
+    "title": "Checkout Queue Prediction",
+    "content": "Queue prediction improved weekend staffing allocation and reduced average wait times. The team flagged risk of model drift during holiday campaigns with unusual traffic spikes."
+  },
+  {
+    "source": "Security Review",
+    "title": "Model Governance Controls",
+    "content": "Risk controls require human override for pricing decisions and weekly monitoring of anomalous outputs. Compliance requires full audit logs for model-assisted recommendations."
+  },
+  {
+    "source": "HR Learning Plan",
+    "title": "Workforce Enablement",
+    "content": "Training plan recommends upskilling store managers on AI dashboards. Adoption increases when local champions run weekly coaching sessions."
+  }
+]

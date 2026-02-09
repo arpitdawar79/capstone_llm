@@ -1,0 +1,85 @@
+<mxfile host="app.diagrams.net" modified="2026-02-09T10:00:00.000Z" agent="Codex" version="24.7.17" type="device">
+  <diagram id="arch1" name="Architecture">
+    <mxGraphModel dx="1400" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <mxCell id="2" value="End User (Browser)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="40" y="120" width="170" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="3" value="Web App (React/Next.js)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
+          <mxGeometry x="260" y="120" width="200" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="4" value="API Gateway\n(Auth, Rate Limit, Routing)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
+          <mxGeometry x="520" y="110" width="220" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="5" value="Agent Orchestrator Service\n(FastAPI + Queue Worker)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="790" y="105" width="250" height="90" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="6" value="Research Agent" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="820" y="250" width="150" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="7" value="Analysis Agent" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="1000" y="250" width="150" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="8" value="Summary Agent" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="910" y="340" width="150" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="9" value="LLM Provider\n(OpenAI/Azure OpenAI)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="95" width="220" height="80" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="10" value="Vector DB\n(Chroma/FAISS/Pinecone)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="220" width="220" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="11" value="App DB\n(PostgreSQL)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="320" width="220" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="12" value="Logs/Monitoring\n(ELK + Prometheus/Grafana)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="420" width="220" height="70" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="13" edge="1" parent="1" source="2" target="3" style="endArrow=block;html=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="14" edge="1" parent="1" source="3" target="4" style="endArrow=block;html=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="15" edge="1" parent="1" source="4" target="5" style="endArrow=block;html=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="16" edge="1" parent="1" source="5" target="6" style="endArrow=block;html=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="17" edge="1" parent="1" source="6" target="7" style="endArrow=block;html=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="18" edge="1" parent="1" source="7" target="8" style="endArrow=block;html=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="19" edge="1" parent="1" source="5" target="9" style="endArrow=block;html=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="20" edge="1" parent="1" source="6" target="10" style="endArrow=block;html=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="21" edge="1" parent="1" source="5" target="11" style="endArrow=block;html=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="22" edge="1" parent="1" source="5" target="12" style="endArrow=block;html=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
