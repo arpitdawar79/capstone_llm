@@ -1,0 +1,153 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.3.6 Chrome/140.0.7339.249 Electron/38.8.0 Safari/537.36" version="29.3.6">
+  <diagram name="Page-1" id="86fzvs1IK2WvkxZEe3oo">
+    <mxGraphModel dx="1234" dy="798" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="sJag8ob2asIQV605mmzc-1" parent="1" style="whiteSpace=wrap;strokeWidth=2;" value="Candidate Profile/Resume Uploaded" vertex="1">
+          <mxGeometry height="78" width="260" x="123" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-2" parent="1" style="whiteSpace=wrap;strokeWidth=2;" value="Profile Parsing Agent" vertex="1">
+          <mxGeometry height="54" width="208" x="149" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-3" parent="1" style="whiteSpace=wrap;strokeWidth=2;" value="New Job Posted" vertex="1">
+          <mxGeometry height="54" width="173" x="433" y="32" as="geometry" />
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-4" parent="1" style="whiteSpace=wrap;strokeWidth=2;" value="Job Parsing Agent" vertex="1">
+          <mxGeometry height="54" width="186" x="426" y="148" as="geometry" />
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-5" parent="1" style="whiteSpace=wrap;strokeWidth=2;" value="Skills &amp; Experience Graph Agent" vertex="1">
+          <mxGeometry height="78" width="260" x="256" y="252" as="geometry" />
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-6" parent="1" style="whiteSpace=wrap;strokeWidth=2;" value="Match Scoring Agent" vertex="1">
+          <mxGeometry height="54" width="205" x="284" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-7" parent="1" style="rhombus;strokeWidth=2;whiteSpace=wrap;" value="Fit Score &gt;= Threshold?" vertex="1">
+          <mxGeometry height="220" width="220" x="194" y="484" as="geometry" />
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-8" parent="1" style="whiteSpace=wrap;strokeWidth=2;" value="Recommendation Agent" vertex="1">
+          <mxGeometry height="54" width="229" x="36" y="778" as="geometry" />
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-9" parent="1" style="whiteSpace=wrap;strokeWidth=2;" value="Application Assistant Agent" vertex="1">
+          <mxGeometry height="54" width="254" x="23" y="894" as="geometry" />
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-10" parent="1" style="whiteSpace=wrap;strokeWidth=2;" value="Form Autofill + Tailored CV/Intro Suggestions" vertex="1">
+          <mxGeometry height="78" width="260" x="20" y="1010" as="geometry" />
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-11" parent="1" style="whiteSpace=wrap;strokeWidth=2;" value="Submit Application" vertex="1">
+          <mxGeometry height="54" width="195" x="53" y="1138" as="geometry" />
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-12" parent="1" style="whiteSpace=wrap;strokeWidth=2;" value="Status Tracking Agent" vertex="1">
+          <mxGeometry height="54" width="213" x="43" y="1242" as="geometry" />
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-13" parent="1" style="whiteSpace=wrap;strokeWidth=2;" value="Gap Analysis Agent" vertex="1">
+          <mxGeometry height="54" width="194" x="360" y="778" as="geometry" />
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-14" parent="1" style="whiteSpace=wrap;strokeWidth=2;" value="Upskilling/Alternative Role Suggestions" vertex="1">
+          <mxGeometry height="78" width="260" x="327" y="882" as="geometry" />
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-15" parent="1" style="whiteSpace=wrap;strokeWidth=2;" value="Recruiter Feedback Agent" vertex="1">
+          <mxGeometry height="54" width="244" x="28" y="1346" as="geometry" />
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-16" parent="1" style="whiteSpace=wrap;strokeWidth=2;" value="Continuous Learning Agent" vertex="1">
+          <mxGeometry height="54" width="251" x="261" y="1450" as="geometry" />
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-17" edge="1" parent="1" source="sJag8ob2asIQV605mmzc-1" style="curved=1;startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="sJag8ob2asIQV605mmzc-2" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-18" edge="1" parent="1" source="sJag8ob2asIQV605mmzc-3" style="curved=1;startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="sJag8ob2asIQV605mmzc-4" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-19" edge="1" parent="1" source="sJag8ob2asIQV605mmzc-2" style="curved=1;startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=0.19;entryY=0;rounded=0;" target="sJag8ob2asIQV605mmzc-5" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="253" y="227" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-20" edge="1" parent="1" source="sJag8ob2asIQV605mmzc-4" style="curved=1;startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=0.81;entryY=0;rounded=0;" target="sJag8ob2asIQV605mmzc-5" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="519" y="227" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-21" edge="1" parent="1" source="sJag8ob2asIQV605mmzc-5" style="curved=1;startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="sJag8ob2asIQV605mmzc-6" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-22" edge="1" parent="1" source="sJag8ob2asIQV605mmzc-6" style="curved=1;startArrow=none;endArrow=block;exitX=0.29;exitY=1;entryX=0.5;entryY=0;rounded=0;" target="sJag8ob2asIQV605mmzc-7" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="303" y="459" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-23" edge="1" parent="1" source="sJag8ob2asIQV605mmzc-7" style="curved=1;startArrow=none;endArrow=block;exitX=0;exitY=0.98;entryX=0.5;entryY=-0.01;rounded=0;" target="sJag8ob2asIQV605mmzc-8" value="Yes">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="150" y="741" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-24" edge="1" parent="1" source="sJag8ob2asIQV605mmzc-8" style="curved=1;startArrow=none;endArrow=block;exitX=0.5;exitY=0.99;entryX=0.5;entryY=-0.01;rounded=0;" target="sJag8ob2asIQV605mmzc-9" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-25" edge="1" parent="1" source="sJag8ob2asIQV605mmzc-9" style="curved=1;startArrow=none;endArrow=block;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;rounded=0;" target="sJag8ob2asIQV605mmzc-10" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-26" edge="1" parent="1" source="sJag8ob2asIQV605mmzc-10" style="curved=1;startArrow=none;endArrow=block;exitX=0.5;exitY=1;entryX=0.5;entryY=-0.01;rounded=0;" target="sJag8ob2asIQV605mmzc-11" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-27" edge="1" parent="1" source="sJag8ob2asIQV605mmzc-11" style="curved=1;startArrow=none;endArrow=block;exitX=0.5;exitY=0.99;entryX=0.5;entryY=-0.01;rounded=0;" target="sJag8ob2asIQV605mmzc-12" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-28" edge="1" parent="1" source="sJag8ob2asIQV605mmzc-7" style="curved=1;startArrow=none;endArrow=block;exitX=1;exitY=0.98;entryX=0.5;entryY=-0.01;rounded=0;" target="sJag8ob2asIQV605mmzc-13" value="No">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="457" y="741" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-29" edge="1" parent="1" source="sJag8ob2asIQV605mmzc-13" style="curved=1;startArrow=none;endArrow=block;exitX=0.5;exitY=0.99;entryX=0.5;entryY=0;rounded=0;" target="sJag8ob2asIQV605mmzc-14" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-30" edge="1" parent="1" source="sJag8ob2asIQV605mmzc-12" style="curved=1;startArrow=none;endArrow=block;exitX=0.5;exitY=0.99;entryX=0.5;entryY=-0.01;rounded=0;" target="sJag8ob2asIQV605mmzc-15" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-31" edge="1" parent="1" source="sJag8ob2asIQV605mmzc-15" style="curved=1;startArrow=none;endArrow=block;exitX=0.5;exitY=0.99;entryX=0.01;entryY=-0.01;rounded=0;" target="sJag8ob2asIQV605mmzc-16" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="150" y="1425" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sJag8ob2asIQV605mmzc-32" edge="1" parent="1" source="sJag8ob2asIQV605mmzc-16" style="curved=1;startArrow=none;endArrow=block;exitX=0.99;exitY=-0.01;entryX=1;entryY=0.92;rounded=0;" target="sJag8ob2asIQV605mmzc-6" value="">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="622" y="1425" />
+              <mxPoint x="622" y="459" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

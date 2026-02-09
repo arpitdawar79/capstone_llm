@@ -28,28 +28,7 @@ Expected outcomes:
 - More qualified site visits.
 - Higher conversion from inquiry to booking.
 
-## 3) Agent Flow Diagram (Draw.io)
-Paste the Mermaid block below into Draw.io (`Arrange -> Insert -> Advanced -> Mermaid`).
-
-```mermaid
-flowchart TD
-    A[New Property Lead from Portal/Website] --> B[Lead Intake Agent]
-    B --> C[Qualification Agent: Budget, Location, Property Type]
-    C --> D[Listing Match Agent]
-    D --> E{Matches Found?}
-    E -- Yes --> F[Personalized Outreach Agent: WhatsApp/Email/SMS]
-    F --> G[Conversation Agent Answers Questions]
-    G --> H{Lead Interested in Visit?}
-    H -- Yes --> I[Visit Scheduler Agent]
-    I --> J[Calendar + Agent Assignment]
-    J --> K[CRM Update + Reminder Agent]
-    H -- No --> L[Nurture Agent for Follow-up]
-    E -- No --> M[Inventory Alert Agent + Waitlist]
-    M --> L
-    K --> N[Manager Dashboard Agent]
-```
-
-## 4) Tools / LLMs Required
+## 3) Tools / LLMs Required
 
 ### Core tools
 - CRM: Salesforce, HubSpot, or Zoho CRM

@@ -11,9 +11,5 @@ Test conceptual clarity by identifying two real business problems and designing 
 - Each problem file includes:
   - Problem statement
   - Why an agent-based approach fits
-  - Agent flow diagram (Draw.io-importable Mermaid)
+  - Agent flow diagrams
   - Tools and LLMs required
-- To use the flow in Draw.io:
-  - Open Draw.io
-  - Go to `Arrange -> Insert -> Advanced -> Mermaid`
-  - Paste the Mermaid block from the problem file

@@ -28,30 +28,8 @@ Expected outcomes:
 - Higher application completion rate.
 - Faster recruiter shortlisting.
 
-## 3) Agent Flow Diagram (Draw.io)
-Paste the Mermaid block below into Draw.io (`Arrange -> Insert -> Advanced -> Mermaid`).
 
-```mermaid
-flowchart TD
-    A[Candidate Profile/Resume Uploaded] --> B[Profile Parsing Agent]
-    C[New Job Posted] --> D[Job Parsing Agent]
-    B --> E[Skills & Experience Graph Agent]
-    D --> E
-    E --> F[Match Scoring Agent]
-    F --> G{Fit Score >= Threshold?}
-    G -- Yes --> H[Recommendation Agent]
-    H --> I[Application Assistant Agent]
-    I --> J[Form Autofill + Tailored CV/Intro Suggestions]
-    J --> K[Submit Application]
-    K --> L[Status Tracking Agent]
-    G -- No --> M[Gap Analysis Agent]
-    M --> N[Upskilling/Alternative Role Suggestions]
-    L --> O[Recruiter Feedback Agent]
-    O --> P[Continuous Learning Agent]
-    P --> F
-```
-
-## 4) Tools / LLMs Required
+## 3) Tools / LLMs Required
 
 ### Core tools
 - ATS/job platform backend (custom DB, Greenhouse, Lever integrations)
