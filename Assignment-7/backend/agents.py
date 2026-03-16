@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any
 
 from models import AgentTrace, MatchResult, NormalizedBuyerProfile, Property
@@ -34,9 +34,33 @@ class IntakeAgent:
             if keyword in message:
                 must_haves.add(amenity)
 
-        budget = payload.get("budget") or 10000000
-        min_bedrooms = payload.get("min_bedrooms") or 2
+        # Use more flexible defaults for short/vague queries
+        budget = payload.get("budget")
+        min_bedrooms = payload.get("min_bedrooms")
+        
+        if not budget:
+            budget = 25000000 if len(message.split()) <= 3 else 10000000
+        if not min_bedrooms:
+            min_bedrooms = 1 if len(message.split()) <= 3 else 2
+        
         preferred_locality = payload.get("preferred_locality")
+
+        # Extract locality/city from message if not explicitly provided
+        if not preferred_locality:
+            locality_keywords = [
+                "andheri west", "andheri", "powai", "bandra east", "bandra", "nerul",
+                "thane west", "thane", "whitefield", "koramangala", "electronic city",
+                "hsr layout", "sarjapur road", "sarjapur", "gachibowli", "hitec city",
+                "kondapur", "baner", "hinjewadi", "kharadi", "noida sector 62",
+                "noida sector 150", "noida", "gurgaon sector 56", "gurgaon",
+                "dwarka expressway", "ghaziabad", "adyar", "omr", "salt lake",
+                "new town", "navi mumbai", "mumbai", "bengaluru", "bangalore",
+                "hyderabad", "pune", "chennai", "kolkata"
+            ]
+            for loc in locality_keywords:
+                if loc in message:
+                    preferred_locality = loc.title()
+                    break
 
         priority_notes = []
         if "urgent" in message:
@@ -85,15 +109,15 @@ class MatchingAgent:
                 "budget_fit": max(0.0, 1.0 - abs(1 - budget_ratio)),
                 "bedroom_fit": min(1.0, prop.bedrooms / max(1, profile.min_bedrooms)),
                 "amenity_fit": self._amenity_fit(profile.must_haves, prop.amenities),
-                "location_fit": self._location_fit(profile.preferred_locality, prop.locality),
+                "location_fit": self._location_fit(profile.preferred_locality, prop),
                 "builder_quality": prop.builder_rating / 5.0,
             }
 
             weighted = (
-                0.30 * score_breakdown["budget_fit"]
-                + 0.20 * score_breakdown["bedroom_fit"]
-                + 0.20 * score_breakdown["amenity_fit"]
-                + 0.20 * score_breakdown["location_fit"]
+                0.25 * score_breakdown["budget_fit"]
+                + 0.15 * score_breakdown["bedroom_fit"]
+                + 0.15 * score_breakdown["amenity_fit"]
+                + 0.35 * score_breakdown["location_fit"]
                 + 0.10 * score_breakdown["builder_quality"]
             )
 
@@ -137,12 +161,26 @@ class MatchingAgent:
         return len(overlap) / len(must_haves)
 
     @staticmethod
-    def _location_fit(preferred_locality: str | None, locality: str) -> float:
+    def _location_fit(preferred_locality: str | None, prop: Property) -> float:
         if not preferred_locality:
             return 0.7
-        if preferred_locality.strip().lower() == locality.strip().lower():
+        pref_lower = preferred_locality.strip().lower()
+        locality_lower = prop.locality.strip().lower()
+        city_lower = prop.city.strip().lower()
+        
+        # Exact match on locality
+        if pref_lower == locality_lower:
             return 1.0
-        return 0.45
+        # Match on city
+        if pref_lower == city_lower:
+            return 0.85
+        # Partial match (e.g., "andheri" matches "andheri west")
+        if pref_lower in locality_lower or locality_lower in pref_lower:
+            return 0.9
+        if pref_lower in city_lower or city_lower in pref_lower:
+            return 0.75
+        # No match - penalize heavily
+        return 0.2
 
 
 @dataclass
@@ -179,9 +217,9 @@ class AdvisoryAgent:
 
 @dataclass
 class RealEstateOrchestrator:
-    intake_agent: IntakeAgent = IntakeAgent()
-    matching_agent: MatchingAgent = MatchingAgent()
-    advisory_agent: AdvisoryAgent = AdvisoryAgent()
+    intake_agent: IntakeAgent = field(default_factory=IntakeAgent)
+    matching_agent: MatchingAgent = field(default_factory=MatchingAgent)
+    advisory_agent: AdvisoryAgent = field(default_factory=AdvisoryAgent)
 
     def run(self, request_payload: dict[str, Any], properties: list[Property]) -> dict[str, Any]:
         profile, intake_trace = self.intake_agent.run(request_payload)
