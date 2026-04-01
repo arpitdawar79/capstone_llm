@@ -12,6 +12,7 @@ from typing import Any
 from openai import OpenAI
 
 from models import AgentTrace, MatchResult, NormalizedBuyerProfile, Property
+from prompt_loader import PromptLoader
 from vector_store import PropertyVectorStore
 
 
@@ -27,30 +28,17 @@ class IntakeAgent:
         """Extract structured buyer profile from natural language query."""
         message = payload["message"]
         
-        # Build prompt for LLM
-        system_prompt = """You are an expert real estate intake specialist. Extract structured information from buyer queries.
-
-Output a JSON object with these fields:
-- intent: "self_use", "investment", or "rental"
-- budget: integer (INR), default 15000000 if not specified
-- min_bedrooms: integer (1-6), default 2 if not specified
-- preferred_locality: string (locality or city name), null if not specified
-- property_type: "apartment", "villa", "studio", or null
-- must_haves: array of strings (amenities like "parking", "gym", "pool", "security", "metro_nearby", "garden", "school_nearby")
-- priority_notes: array of strings (any special buyer priorities or urgency)
-
-Be flexible with budget defaults based on query context. For vague queries, use higher budget (25000000) and lower min_bedrooms (1)."""
-
-        user_prompt = f"""Buyer query: "{message}"
-
-Additional context:
-- Explicit budget: {payload.get('budget') or 'not specified'}
-- Explicit min_bedrooms: {payload.get('min_bedrooms') or 'not specified'}
-- Explicit preferred_locality: {payload.get('preferred_locality') or 'not specified'}
-- Explicit property_type: {payload.get('property_type') or 'not specified'}
-- Explicit must_haves: {payload.get('must_haves', []) or 'not specified'}
-
-Extract and return the structured buyer profile as JSON."""
+        # Load prompts from external files
+        system_prompt = PromptLoader.get_system_prompt("intake")
+        user_prompt = PromptLoader.get_user_prompt(
+            "intake",
+            message=message,
+            budget=payload.get("budget"),
+            min_bedrooms=payload.get("min_bedrooms"),
+            preferred_locality=payload.get("preferred_locality"),
+            property_type=payload.get("property_type"),
+            must_haves=payload.get("must_haves", [])
+        )
 
         # Call OpenAI
         response = self.openai_client.chat.completions.create(
@@ -202,41 +190,28 @@ class MatchingAgent:
     ) -> tuple[float, dict[str, float], list[str]]:
         """Score a property using LLM reasoning."""
         
-        system_prompt = """You are a real estate matching expert. Score how well a property matches a buyer's requirements.
-
-Output JSON with:
-- overall_score: 0-100 (higher is better)
-- score_breakdown: {budget_fit, location_fit, amenity_fit, size_fit, quality_fit} each 0-1
-- reasons: array of 3-5 strings explaining the match
-
-Consider:
-- Budget fit (price vs budget)
-- Location match (locality/city preference)
-- Amenity match (must-haves)
-- Size appropriateness (bedrooms, area)
-- Builder quality and property features"""
-
-        user_prompt = f"""Buyer Profile:
-- Intent: {profile.intent}
-- Budget: INR {profile.budget:,}
-- Min Bedrooms: {profile.min_bedrooms}
-- Preferred Locality: {profile.preferred_locality or 'flexible'}
-- Property Type: {profile.property_type or 'any'}
-- Must-haves: {', '.join(profile.must_haves) or 'none'}
-- Notes: {', '.join(profile.priority_notes) or 'none'}
-
-Property:
-- {prop.title}
-- Location: {prop.locality}, {prop.city}
-- Type: {prop.type}
-- Price: INR {prop.price:,}
-- Bedrooms: {prop.bedrooms}, Bathrooms: {prop.bathrooms}
-- Area: {prop.area_sqft} sqft
-- Amenities: {', '.join(prop.amenities)}
-- Metro distance: {prop.distance_to_metro_km} km
-- Builder rating: {prop.builder_rating}/5.0
-
-Score this match and explain why."""
+        system_prompt = PromptLoader.get_system_prompt("matching")
+        user_prompt = PromptLoader.get_user_prompt(
+            "matching",
+            intent=profile.intent,
+            budget=profile.budget,
+            min_bedrooms=profile.min_bedrooms,
+            preferred_locality=profile.preferred_locality,
+            property_type=profile.property_type,
+            must_haves=profile.must_haves,
+            priority_notes=profile.priority_notes,
+            title=prop.title,
+            locality=prop.locality,
+            city=prop.city,
+            type=prop.type,
+            price=prop.price,
+            bedrooms=prop.bedrooms,
+            bathrooms=prop.bathrooms,
+            area_sqft=prop.area_sqft,
+            amenities=prop.amenities,
+            distance_to_metro_km=prop.distance_to_metro_km,
+            builder_rating=prop.builder_rating
+        )
 
         try:
             response = self.openai_client.chat.completions.create(
@@ -293,15 +268,7 @@ class AdvisoryAgent:
                 "or widening locality constraints."
             )
         else:
-            # Build context for LLM
-            system_prompt = """You are an expert real estate advisor. Provide personalized, actionable advice to property buyers.
-
-Write a concise 2-3 sentence summary that:
-1. Highlights the best match
-2. Gives specific next steps
-3. Mentions key considerations for their intent (self_use/investment/rental)
-
-Be professional, helpful, and specific."""
+            system_prompt = PromptLoader.get_system_prompt("advisory")
 
             matches_context = []
             for i, match in enumerate(matches[:3], 1):
@@ -311,16 +278,15 @@ Be professional, helpful, and specific."""
                     f"INR {prop.price:,}, {prop.bedrooms}BHK, Score: {match.score}"
                 )
 
-            user_prompt = f"""Buyer Profile:
-- Intent: {profile.intent}
-- Budget: INR {profile.budget:,}
-- Looking for: {profile.min_bedrooms}+ BHK in {profile.preferred_locality or 'flexible location'}
-- Must-haves: {', '.join(profile.must_haves) or 'none specified'}
-
-Top Matches:
-{chr(10).join(matches_context)}
-
-Provide personalized advice for this buyer."""
+            user_prompt = PromptLoader.get_user_prompt(
+                "advisory",
+                intent=profile.intent,
+                budget=profile.budget,
+                min_bedrooms=profile.min_bedrooms,
+                preferred_locality=profile.preferred_locality,
+                must_haves=profile.must_haves,
+                matches_context="\n".join(matches_context)
+            )
 
             try:
                 response = self.openai_client.chat.completions.create(
